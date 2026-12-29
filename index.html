@@ -278,8 +278,11 @@ footer .soc a:hover{color:#fff}
   .head .col{display:none}
 }
 @media (max-width:780px){
-  .links{display:none}
-  .avail .br{display:none}
+  .nav .bar{flex-wrap:wrap;border-radius:28px;row-gap:6px;padding-bottom:6px}
+  .nav .links{order:3;flex-basis:100%;justify-content:space-between;gap:4px;padding-right:12px}
+  .nav .links a{padding:9px 4px}
+  section[id]{scroll-margin-top:110px}
+  .avail .br{display:none!important}
   .orb.small,.orb.small2{display:none}
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:30px 24px 10px}
@@ -317,7 +320,7 @@ footer .soc a:hover{color:#fff}
 
 <header class="nav wrap">
   <div class="bar glass">
-    <a href="#top" class="logo">KAERLIX<sup>®</sup></a>
+    <a href="#top" class="logo">KAERLIX</a>
     <nav class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <div class="avail">
       <span class="br" style="display:flex;align-items:center;gap:8px"><span class="dot"></span>Available</span>
@@ -378,7 +381,7 @@ footer .soc a:hover{color:#fff}
       <div class="urlbar glass">
         <button class="b" id="prevTop" aria-label="Previous project">‹</button>
         <button class="b" id="nextTop" aria-label="Next project">›</button>
-        <div class="addr">🔒 kaerlix.dev / work / <b id="addr">excurso</b></div>
+        <div class="addr">kaerlix / work / <b id="addr">excurso</b></div>
         <a class="b" id="openTop" href="#" target="_blank" rel="noopener" aria-label="Open live project">↗</a>
       </div>
       <div class="deck" id="deck" aria-roledescription="carousel"></div>
@@ -402,7 +405,7 @@ footer .soc a:hover{color:#fff}
     <div class="svc-grid">
       <div class="svc rv"><span class="n">01</span><h3>Web apps &amp; SaaS</h3><p>Complete products with accounts, data, dashboards and the business logic behind them.</p><ul><li>Auth &amp; roles</li><li>Dashboards</li><li>Real-time data</li></ul></div>
       <div class="svc rv d1"><span class="n">02</span><h3>Payments</h3><p>Checkout, deposits and subscriptions that only confirm when the money really arrived.</p><ul><li>Stripe</li><li>Subscriptions</li><li>Webhooks</li></ul></div>
-      <div class="svc rv d2"><span class="n">03</span><h3>AI features</h3><p>Assistants that answer from your data, cite their sources and never make things up.</p><ul><li>Chat assistants</li><li>Auto-fill &amp; drafts</li><li>Gemini · LLMs</li></ul></div>
+      <div class="svc rv d2"><span class="n">03</span><h3>AI features</h3><p>Assistants that answer from your data, cite their sources and hand off to a human when unsure.</p><ul><li>Chat assistants</li><li>Auto-fill &amp; drafts</li><li>Gemini · LLMs</li></ul></div>
       <div class="svc rv d3"><span class="n">04</span><h3>Secure by default</h3><p>Your users' data protected from the first line of code — and an audit of what you already have.</p><ul><li>Access rules</li><li>Firebase audits</li><li>Abuse limits</li></ul></div>
     </div>
     <div class="proc glass rv">
@@ -423,7 +426,7 @@ footer .soc a:hover{color:#fff}
       <div class="txt">
         <span class="br">About · Kaerlix</span>
         <p class="big">An independent studio of one, building products for <em>real people</em> in real markets.</p>
-        <p>I design, build and ship complete web products — not demos. Four of the five projects here are live and you can try them: real payments, real AI, real users. I think about your business and your users' data, not just the code.</p>
+        <p>I design, build and ship complete web products — not demos. Four of the five projects here are live and you can try them. I think about your business and your users' data, not just the code.</p>
         <p>Coffee in one hand, keyboard in the other. You get one person who owns the whole thing, from the first sketch to the launch — and stays after.</p>
         <div class="facts">
           <div><b>4</b><span>live products</span></div>
@@ -441,9 +444,9 @@ footer .soc a:hover{color:#fff}
       <h2 class="disp">Let's build · <span class="w">something real</span></h2>
       <div class="side">
         <span class="br">Start a project</span>
-        <span class="mail" id="mail">kaerlixlux@gmail.com</span>
+        <span class="mail" id="mail" title="Click to copy">kaerlixlux@gmail.com</span>
       </div>
-      <a href="#" class="circle" id="mailGo" aria-label="Copy email">↗</a>
+      <a href="mailto:kaerlixlux@gmail.com" class="circle" id="mailGo" aria-label="Send an email">↗</a>
     </div>
     <footer>
       <span class="br">© <span id="yr"></span> Kaerlix · Studio of one</span>
@@ -494,17 +497,17 @@ footer .soc a:hover{color:#fff}
       chips: ["JavaScript", "Firebase", "Firestore rules", "GitHub Pages"] },
     { id: "excurso", name: "Excurso", tag: "Booking SaaS with card deposits for tour operators", status: "Live", live: "https://excurso-kaerlix.vercel.app/", code: "https://github.com/kaerlix-maker/excurso",
       img: "assets/excurso.webp",
-      desc: "Operators publish experiences and departures; customers book and pay a deposit by card. Bookings confirm only when Stripe confirms the payment. Free and Pro plans with monthly billing.",
+      desc: "Operators publish experiences and departures; customers book and pay a deposit by card. Bookings confirm only when Stripe confirms the payment. Free and Pro plans with monthly billing. This public version runs in Stripe test mode.",
       metrics: [["12", "DB security tests"], ["0", "overbooking, by design"], ["2", "plans · Free & Pro"]],
       list: ["Multi-tenant isolation with Postgres Row Level Security", "Seats locked in a transaction — no double booking", "Signed, idempotent Stripe webhooks"],
       chips: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel"] },
     { id: "hikma", name: "Hikma", tag: "AI assistant any business adds with one line", status: "Live", live: "https://hikma-kaerlix.vercel.app/", code: "https://github.com/kaerlix-maker/hikma",
       img: "assets/hikma.webp",
       desc: "Owners paste their prices, hours and FAQ. Customers ask in French, English, Arabic or Darija and get instant answers from the owner's facts, with sources. Unknown questions go to a human.",
-      metrics: [["1", "line to install"], ["0", "invented answers"], ["4+", "languages"]],
+      metrics: [["1", "line to install"], ["Cited", "sources in answers"], ["4+", "languages"]],
       list: ["Answers must cite real knowledge sections", "Private knowledge base, per-domain embed lock (CSP)", "Model discovery & fallbacks on the Gemini free tier"],
       chips: ["Next.js", "Gemini AI", "Supabase", "TypeScript"] },
-    { id: "rulesight", name: "RuleSight", tag: "Open-source security auditor for Firebase", status: "Open source", live: "https://kaerlix-maker.github.io/rulesight/", code: "https://github.com/kaerlix-maker/rulesight",
+    { id: "rulesight", name: "RuleSight", tag: "Open-source security auditor for Firebase", status: "Live · Open source", live: "https://kaerlix-maker.github.io/rulesight/", code: "https://github.com/kaerlix-maker/rulesight",
       img: "assets/rulesight.webp",
       desc: "Firebase apps ship their config to the browser, so security rules are the only wall around the data. RuleSight parses them, explains each risk in plain language and gives the fix — in the browser or in CI.",
       metrics: [["10", "security checks"], ["0", "runtime deps"], ["100%", "client-side"]],
@@ -635,7 +638,7 @@ footer .soc a:hover{color:#fff}
     try { await navigator.clipboard.writeText(v); toast.textContent = "Email copied"; } catch { toast.textContent = v; }
     toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1800);
   };
-  $("#mail").onclick = copy; $("#mailGo").onclick = copy;
+  $("#mail").onclick = copy;
 })();
 </script>
 </body>
